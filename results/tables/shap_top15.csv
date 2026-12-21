@@ -1,0 +1,16 @@
+,mean|SHAP|
+gap_n_blocks,0.45609978
+stats_std,0.3783793
+stats_q100,0.22951804
+trend_slope,0.19403629
+trend_month_min,0.18633866
+gap_frac_missing,0.18313026
+stats_std_diff,0.16787158
+gap_longest_gap,0.15662307
+stats_peak_to_mean,0.13545671
+season_strength,0.11768832
+trend_max_month_drop,0.10717534
+trend_last90_vs_all,0.10508813
+fft_low_frac,0.094269976
+trend_last3_vs_first3,0.094087765
+season_peak_month,0.079975486

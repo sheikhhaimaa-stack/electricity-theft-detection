@@ -1,0 +1,5 @@
+outcome,stats_mean,stats_cv,season_strength,trend_slope,stats_zero_frac,gap_frac_missing,gap_longest_gap,n
+FN,6.214,0.455,0.199,0.006,0.003,0.116,0.076,184
+FP,7.566,0.643,0.258,0.018,0.006,0.237,0.216,1175
+TN,4.457,0.457,0.199,0.001,0.007,0.065,0.029,5026
+TP,10.251,0.696,0.258,0.026,0.003,0.23,0.2,395

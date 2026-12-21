@@ -1,0 +1,118 @@
+
+== MAIN (mean ± std over 5 seeds)
+            Model        PR-AUC       ROC-AUC     Precision        Recall            F1 F1 (F1-opt thr) Cost/customer Saving vs best trivial (%)     Flag rate
+     Baseline LR 0.275 ± 0.012 0.750 ± 0.009 0.197 ± 0.018 0.600 ± 0.040 0.296 ± 0.017   0.334 ± 0.009 0.553 ± 0.016                 35.2 ± 1.9 0.263 ± 0.041
+    XGBoost (M1) 0.355 ± 0.020 0.790 ± 0.010 0.224 ± 0.010 0.633 ± 0.015 0.330 ± 0.009   0.383 ± 0.013 0.502 ± 0.005                 41.3 ± 0.6 0.242 ± 0.016
+    RBF-SVM (M2) 0.285 ± 0.010 0.759 ± 0.008 0.185 ± 0.009 0.666 ± 0.035 0.289 ± 0.009   0.345 ± 0.006 0.537 ± 0.010                 37.2 ± 1.2 0.308 ± 0.029
+       LSTM (M3) 0.231 ± 0.012 0.714 ± 0.011 0.174 ± 0.013 0.551 ± 0.055 0.264 ± 0.014   0.282 ± 0.014 0.609 ± 0.027                 28.7 ± 3.2 0.272 ± 0.036
+Proposed Gap-XGB 0.418 ± 0.021 0.830 ± 0.007 0.258 ± 0.027 0.679 ± 0.028 0.373 ± 0.025   0.431 ± 0.014 0.444 ± 0.014                 48.0 ± 1.6 0.228 ± 0.035
+
+== RESOURCES (feature extraction 0.49 s / 1000 customers)
+            Model Train time (s) Inference (s / 1000 cust.) Model size (KB)  Inputs
+     Baseline LR      0.1 ± 0.0            0.0008 ± 0.0003               2      42
+    XGBoost (M1)      2.0 ± 0.5            0.0042 ± 0.0013             276      42
+    RBF-SVM (M2)     22.5 ± 1.6            0.9943 ± 0.0678            2354      42
+       LSTM (M3)    40.4 ± 11.8            0.0249 ± 0.0050              24    1029
+Proposed Gap-XGB      2.6 ± 0.5            0.0047 ± 0.0024             350      45
+
+== SIGNIFICANCE (note: with n=5 the smallest possible two-sided Wilcoxon p is 0.0625)
+               Comparison  Metric  Mean diff (prop - other)  paired t-test p  Wilcoxon p  n seeds
+ Proposed vs Baseline LR  pr_auc                    0.1422           0.0000      0.0625        5
+ Proposed vs Baseline LR    cost                   -0.1094           0.0000      0.0625        5
+ Proposed vs Baseline LR f1_cost                    0.0769           0.0001      0.0625        5
+Proposed vs XGBoost (M1)  pr_auc                    0.0631           0.0001      0.0625        5
+Proposed vs XGBoost (M1)    cost                   -0.0578           0.0004      0.0625        5
+Proposed vs XGBoost (M1) f1_cost                    0.0424           0.0068      0.0625        5
+Proposed vs RBF-SVM (M2)  pr_auc                    0.1328           0.0001      0.0625        5
+Proposed vs RBF-SVM (M2)    cost                   -0.0928           0.0001      0.0625        5
+Proposed vs RBF-SVM (M2) f1_cost                    0.0833           0.0038      0.0625        5
+   Proposed vs LSTM (M3)  pr_auc                    0.1865           0.0001      0.0625        5
+   Proposed vs LSTM (M3)    cost                   -0.1648           0.0005      0.0625        5
+   Proposed vs LSTM (M3) f1_cost                    0.1091           0.0020      0.0625        5
+
+== McNEMAR (seed 0 test set)
+               Comparison  prop right/other wrong  prop wrong/other right  McNemar exact p
+ Proposed vs Baseline LR                     732                     511           0.0000
+Proposed vs XGBoost (M1)                     468                     335           0.0000
+Proposed vs RBF-SVM (M2)                     780                     423           0.0000
+   Proposed vs LSTM (M3)                     856                     701           0.0001
+
+== COST SENSITIVITY
+            Model cost @FN/FP=5 saving% @5 cost @FN/FP=10 saving% @10 cost @FN/FP=20 saving% @20 cost @0.5 thr (no cost tuning)
+     Baseline LR 0.341 ± 0.005       20.1  0.553 ± 0.016        35.2  0.778 ± 0.022        15.0                  0.549 ± 0.019
+    XGBoost (M1) 0.310 ± 0.008       27.3  0.502 ± 0.005        41.3  0.702 ± 0.025        23.2                  0.755 ± 0.011
+    RBF-SVM (M2) 0.334 ± 0.004       21.7  0.537 ± 0.010        37.2  0.749 ± 0.025        18.1                  0.529 ± 0.015
+       LSTM (M3) 0.369 ± 0.007       13.6  0.609 ± 0.027        28.7  0.817 ± 0.014        10.6                  0.658 ± 0.034
+Proposed Gap-XGB 0.285 ± 0.006       33.3  0.444 ± 0.014        48.0  0.624 ± 0.017        31.8                  0.587 ± 0.015
+
+== ABLATION
+                                    Variant        PR-AUC        Recall     Precision Cost/customer Δcost vs full  paired t p (cost)
+Full proposed (cons.+gap, cls-wt, interp.) 0.418 ± 0.021 0.679 ± 0.028 0.258 ± 0.027 0.444 ± 0.014        +0.000                NaN
+                      − gap features (=M1) 0.355 ± 0.020 0.633 ± 0.015 0.224 ± 0.010 0.502 ± 0.005        +0.058             0.0004
+                         gap features only 0.286 ± 0.014 0.541 ± 0.123 0.213 ± 0.050 0.589 ± 0.029        +0.145             0.0008
+                         − class weighting 0.417 ± 0.015 0.698 ± 0.043 0.244 ± 0.024 0.445 ± 0.011        +0.001             0.5929
+          SMOTE instead of class weighting 0.381 ± 0.005 0.699 ± 0.039 0.223 ± 0.016 0.467 ± 0.016        +0.023             0.0546
+        zero-fill instead of interpolation 0.422 ± 0.011 0.696 ± 0.053 0.239 ± 0.030 0.453 ± 0.016        +0.010             0.3966
+                             − stats group 0.367 ± 0.012 0.678 ± 0.013 0.209 ± 0.008 0.495 ± 0.009        +0.051             0.0001
+                             − trend group 0.397 ± 0.017 0.707 ± 0.037 0.228 ± 0.015 0.457 ± 0.009        +0.013             0.0210
+                            − weekly group 0.421 ± 0.017 0.715 ± 0.026 0.244 ± 0.013 0.433 ± 0.014        -0.011             0.0603
+                          − seasonal group 0.417 ± 0.016 0.683 ± 0.033 0.247 ± 0.027 0.453 ± 0.011        +0.009             0.0200
+                               − FFT group 0.415 ± 0.016 0.699 ± 0.024 0.240 ± 0.012 0.447 ± 0.014        +0.003             0.4297
+
+== ROBUSTNESS PR-AUC
+ model                 Baseline LR  XGBoost (M1)  RBF-SVM (M2)  LSTM (M3)  Proposed Gap-XGB
+perturbation   level                                                                      
+level_shift    1.3          0.277         0.354         0.285      0.227             0.417
+noise          0.1          0.274         0.350         0.284      0.230             0.412
+               0.3          0.250         0.311         0.264      0.226             0.382
+outage         14.0         0.275         0.353         0.283      0.230             0.351
+               60.0         0.270         0.335         0.277      0.229             0.321
+random_missing 0.1          0.274         0.349         0.283      0.231             0.334
+               0.3          0.271         0.337         0.279      0.231             0.315 
+== ROBUSTNESS COST (clean thresholds)
+ model                 Baseline LR  XGBoost (M1)  RBF-SVM (M2)  LSTM (M3)  Proposed Gap-XGB
+perturbation   level                                                                      
+level_shift    1.3          0.546         0.510         0.540      0.618             0.444
+noise          0.1          0.562         0.507         0.535      0.613             0.442
+               0.3          0.639         0.535         0.576      0.616             0.470
+outage         14.0         0.553         0.505         0.540      0.609             0.487
+               60.0         0.554         0.511         0.548      0.611             0.506
+random_missing 0.1          0.551         0.502         0.541      0.612             0.532
+               0.3          0.582         0.505         0.575      0.611             0.521
+
+== SHAP top 10
+ gap_n_blocks          0.4561
+stats_std             0.3784
+stats_q100            0.2295
+trend_slope           0.1940
+trend_month_min       0.1863
+gap_frac_missing      0.1831
+stats_std_diff        0.1679
+gap_longest_gap       0.1566
+stats_peak_to_mean    0.1355
+season_strength       0.1177
+
+== SHAP by feature group
+ stats     0.353
+trend     0.220
+gap       0.202
+weekly    0.090
+season    0.070
+fft       0.064
+
+== ERROR ANALYSIS: median feature by outcome (seed 0, proposed)
+          stats_mean  stats_cv  season_strength  trend_slope  stats_zero_frac  gap_frac_missing  gap_longest_gap     n
+outcome                                                                                                              
+FN            6.214     0.455            0.199        0.006            0.003             0.116            0.076   184
+FP            7.566     0.643            0.258        0.018            0.006             0.237            0.216  1175
+TN            4.457     0.457            0.199        0.001            0.007             0.065            0.029  5026
+TP           10.251     0.696            0.258        0.026            0.003             0.230            0.200   395
+
+== BY MISSING-DATA BAND (seed 0)
+ missing band    n  theft rate  PR-AUC proposed  PR-AUC XGB (no gap)  recall proposed
+        <10% 3391       0.068            0.352                0.323            0.609
+      10-30% 1129       0.098            0.487                0.397            0.748
+      30-60%  604       0.146            0.596                0.496            0.864
+        >60% 1656       0.091            0.337                0.270            0.640
+
+analysis complete

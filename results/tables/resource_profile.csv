@@ -1,0 +1,6 @@
+Model,Train time (s),Inference (s / 1000 cust.),Model size (KB),Inputs
+Baseline LR,0.1 ± 0.0,0.0008 ± 0.0003,2,42
+XGBoost (M1),2.0 ± 0.5,0.0042 ± 0.0013,276,42
+RBF-SVM (M2),22.5 ± 1.6,0.9943 ± 0.0678,2354,42
+LSTM (M3),40.4 ± 11.8,0.0249 ± 0.0050,24,1029
+Proposed Gap-XGB,2.6 ± 0.5,0.0047 ± 0.0024,350,45

@@ -1,0 +1,48 @@
+tuning partition: 8475 customers, 723 theft; train 5932 / val 2543
+lr (0.2804651606138057, {'C': 0.1})
+svm (0.2730544551464806, {'C': 1, 'gamma': 0.003}) 2s
+svm (0.29041240860014117, {'C': 1, 'gamma': 0.01}) 3s
+svm (0.28321887470034235, {'C': 1, 'gamma': 0.03}) 2s
+svm (0.30110818224834396, {'C': 10, 'gamma': 0.003}) 2s
+svm (0.28479840113358323, {'C': 10, 'gamma': 0.01}) 2s
+svm (0.26794329094120034, {'C': 10, 'gamma': 0.03}) 2s
+svm (0.2853784244644362, {'C': 100, 'gamma': 0.003}) 3s
+svm (0.27077300523593495, {'C': 100, 'gamma': 0.01}) 2s
+svm (0.23701842923860816, {'C': 100, 'gamma': 0.03}) 3s
+xgb (0.3480876549329405, {'subsample': 0.7, 'scale_pos_weight': 1, 'reg_lambda': 1, 'min_child_weight': 3, 'max_depth': 5, 'learning_rate': 0.03, 'colsample_bytree': 0.9})
+xgb_gap (0.3869880970898467, {'subsample': 1.0, 'scale_pos_weight': 3, 'reg_lambda': 10, 'min_child_weight': 5, 'max_depth': 5, 'learning_rate': 0.03, 'colsample_bytree': 0.9})
+lstm (0.224360734761227, {'hidden': 32, 'lr': 0.001}) 15s
+lstm (0.22483562656826356, {'hidden': 32, 'lr': 0.003}) 9s
+lstm (0.2239060546853665, {'hidden': 64, 'lr': 0.001}) 17s
+lstm (0.22404534722361258, {'hidden': 64, 'lr': 0.003}) 17s
+{
+  "lr": {
+    "C": 0.1
+  },
+  "svm": {
+    "C": 10,
+    "gamma": 0.003
+  },
+  "xgb": {
+    "subsample": 0.7,
+    "scale_pos_weight": 1,
+    "reg_lambda": 1,
+    "min_child_weight": 3,
+    "max_depth": 5,
+    "learning_rate": 0.03,
+    "colsample_bytree": 0.9
+  },
+  "xgb_gap": {
+    "subsample": 1.0,
+    "scale_pos_weight": 3,
+    "reg_lambda": 10,
+    "min_child_weight": 5,
+    "max_depth": 5,
+    "learning_rate": 0.03,
+    "colsample_bytree": 0.9
+  },
+  "lstm": {
+    "hidden": 32,
+    "lr": 0.003
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "lr": {
+    "C": 0.1
+  },
+  "svm": {
+    "C": 10,
+    "gamma": 0.003
+  },
+  "xgb": {
+    "subsample": 0.7,
+    "scale_pos_weight": 1,
+    "reg_lambda": 1,
+    "min_child_weight": 3,
+    "max_depth": 5,
+    "learning_rate": 0.03,
+    "colsample_bytree": 0.9
+  },
+  "xgb_gap": {
+    "subsample": 1.0,
+    "scale_pos_weight": 3,
+    "reg_lambda": 10,
+    "min_child_weight": 5,
+    "max_depth": 5,
+    "learning_rate": 0.03,
+    "colsample_bytree": 0.9
+  },
+  "lstm": {
+    "hidden": 32,
+    "lr": 0.003
+  }
+}

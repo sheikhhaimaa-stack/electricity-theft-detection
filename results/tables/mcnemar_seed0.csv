@@ -1,0 +1,5 @@
+Comparison,prop right/other wrong,prop wrong/other right,McNemar exact p
+Proposed vs Baseline LR,732,511,3.947495945130433e-10
+Proposed vs XGBoost (M1),468,335,3.037260337582465e-06
+Proposed vs RBF-SVM (M2),780,423,4.613870978304123e-25
+Proposed vs LSTM (M3),856,701,9.392021766481149e-05
